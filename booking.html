@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar & Booking Program IELTS | IELTS-Etips</title>
+  <meta name="description" content="Formulir pendaftaran resmi kelas persiapan IELTS-Etips. Pilih program, lakukan pembayaran, dan dapatkan invoice PDF otomatis.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/booking.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="ENGLISH TIPS IELTS-Etips">
+        <div class="logo-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="logo-text-wrap">
+          <span class="logo-title">ENGLISH <span>TIPS</span></span>
+          <span class="logo-subtitle">IELTS-Etips EdTech</span>
+        </div>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">HOME</a>
+        <a href="index.html#programs" class="nav-link">PROGRAMS</a>
+        <a href="practice-library.html" class="nav-link">PRACTICES</a>
+        <a href="booking.html" class="nav-link active">BOOKING</a>
+        <a href="index.html?portal=login" class="nav-link">DASHBOARD</a>
+        <a href="index.html#contact" class="nav-link">CONTACT</a>
+        <div class="mobile-menu-actions">
+          <a href="index.html" class="btn btn-secondary btn-sm"><i class="fa-solid fa-arrow-left"></i> Kembali</a>
+        </div>
+      </nav>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm"><i class="fa-solid fa-arrow-left"></i> Halaman Utama</a>
+      </div>
+      <button class="hamburger-btn" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger-icon"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <main style="padding-top: 80px; min-height: 100vh; background: radial-gradient(circle at 30% 10%, #151F38 0%, #0A0F1D 65%);">
+    <div class="container" style="padding-top: 48px; padding-bottom: 72px;">
+
+      <!-- PAGE HEADER -->
+      <div class="booking-page-header">
+        <span class="booking-badge"><i class="fa-solid fa-bolt"></i> Pendaftaran Resmi IELTS-Etips</span>
+        <h1 class="booking-page-title">Formulir Booking Program IELTS</h1>
+        <p class="booking-page-subtitle">
+          Isi formulir di bawah untuk mengamankan slot bimbingan. Invoice PDF akan diterbitkan otomatis setelah pendaftaran berhasil disimpan.
+        </p>
+      </div>
+
+      <!-- MAIN TWO-COLUMN LAYOUT: 70% / 30% -->
+      <div class="booking-main-grid">
+
+        <!-- ======================================================
+             KOLOM KIRI (70%) — BOOKING FORM
+             ====================================================== -->
+        <div class="booking-form-column">
+          <form id="ieltsBookingForm" novalidate autocomplete="off">
+
+            <!-- ── STEP 1: PILIHAN PROGRAM ── -->
+            <div class="bform-card">
+              <div class="bform-step-header">
+                <span class="bform-step-num">1</span>
+                <div>
+                  <div class="bform-step-label">LANGKAH 1</div>
+                  <div class="bform-step-title">Pilih Program Persiapan IELTS</div>
+                </div>
+              </div>
+
+              <div class="bform-group">
+                <label class="bform-label" for="bookingProgramSelect">
+                  Program <span class="req">*</span>
+                </label>
+                <select id="bookingProgramSelect" class="bform-select" required>
+                  <option value="">— Pilih program yang ingin diikuti —</option>
+                </select>
+                <div class="bform-hint">Pilih program IELTS yang ingin Anda ikuti.</div>
+              </div>
+
+              <div class="bform-group">
+                <label class="bform-label" for="manualPriceInput">
+                  Harga Program (Rp) <span class="req">*</span>
+                </label>
+                <div class="bform-price-wrap">
+                  <span class="bform-price-prefix">Rp</span>
+                  <input type="text" id="manualPriceInput" class="bform-input bform-price-input"
+                         inputmode="numeric" placeholder="Contoh: 750.000" required autocomplete="off">
+                </div>
+                <div class="bform-hint">Masukkan nominal harga program secara manual (angka &gt; 0, otomatis diformat Rupiah).</div>
+              </div>
+
+              <!-- Program info box (hanya menampilkan nama & info program, tanpa harga otomatis) -->
+              <div id="programPreviewBox" class="prog-preview-box" style="display:none;">
+                <div class="prog-preview-top">
+                  <div>
+                    <div class="prog-preview-name" id="previewProgName">—</div>
+                    <div class="prog-preview-meta">
+                      <span id="previewProgDuration"><i class="fa-regular fa-clock"></i> —</span>
+                      <span id="previewProgTarget"><i class="fa-solid fa-bullseye"></i> —</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── STEP 2: DATA SISWA ── -->
+            <div class="bform-card">
+              <div class="bform-step-header">
+                <span class="bform-step-num">2</span>
+                <div>
+                  <div class="bform-step-label">LANGKAH 2</div>
+                  <div class="bform-step-title">Data Calon Siswa</div>
+                </div>
+              </div>
+
+              <div class="bform-row-2">
+                <div class="bform-group">
+                  <label class="bform-label" for="studentFullName">Nama Lengkap <span class="req">*</span></label>
+                  <input type="text" id="studentFullName" class="bform-input" placeholder="Contoh: Rina Kusumawati" required autocomplete="name">
+                </div>
+                <div class="bform-group">
+                  <label class="bform-label" for="studentWhatsapp">Nomor WhatsApp Aktif <span class="req">*</span></label>
+                  <input type="tel" id="studentWhatsapp" class="bform-input" placeholder="08xxxxxxxxxx" required autocomplete="tel">
+                  <div class="bform-hint">Untuk konfirmasi kelas & undangan grup resmi.</div>
+                </div>
+              </div>
+
+              <div class="bform-row-2">
+                <div class="bform-group">
+                  <label class="bform-label" for="studentEmail">Alamat Email <span class="req">*</span></label>
+                  <input type="email" id="studentEmail" class="bform-input" placeholder="email@contoh.com" required autocomplete="email">
+                </div>
+                <div class="bform-group">
+                  <label class="bform-label" for="studentDomicile">Domisili (Kota / Provinsi) <span class="req">*</span></label>
+                  <input type="text" id="studentDomicile" class="bform-input" placeholder="Contoh: Surabaya, Jawa Timur" required>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── STEP 3: TUJUAN IELTS ── -->
+            <div class="bform-card">
+              <div class="bform-step-header">
+                <span class="bform-step-num">3</span>
+                <div>
+                  <div class="bform-step-label">LANGKAH 3</div>
+                  <div class="bform-step-title">Tujuan & Target Pembelajaran</div>
+                </div>
+              </div>
+
+              <div class="bform-row-2">
+                <div class="bform-group">
+                  <label class="bform-label" for="studentGoal">Tujuan Mengikuti IELTS <span class="req">*</span></label>
+                  <select id="studentGoal" class="bform-select" required>
+                    <option value="">— Pilih tujuan —</option>
+                    <option value="Beasiswa LPDP">Beasiswa LPDP (Dalam / Luar Negeri)</option>
+                    <option value="Beasiswa Luar Negeri">Beasiswa Luar Negeri (AAS, Chevening, Fulbright, dll)</option>
+                    <option value="Kuliah Mandiri Luar Negeri">Kuliah Mandiri Luar Negeri (S1/S2/S3)</option>
+                    <option value="Working Holiday Visa (WHV)">Working Holiday Visa (WHV Australia)</option>
+                    <option value="Karir di Luar Negeri">Karir & Bekerja di Luar Negeri</option>
+                    <option value="Syarat Karir / Kelulusan Dalam Negeri">Syarat BUMN / Perusahaan / Kelulusan DN</option>
+                    <option value="Migrasi / Permanent Residency">Migrasi / Permanent Residency (PR)</option>
+                    <option value="Pengembangan Diri">Pengembangan Kemampuan Pribadi</option>
+                  </select>
+                </div>
+                <div class="bform-group">
+                  <label class="bform-label" for="studentTargetBand">Target Band Score <span class="req">*</span></label>
+                  <select id="studentTargetBand" class="bform-select" required>
+                    <option value="">— Pilih target band —</option>
+                    <option value="5.5 - 6.0">Band 5.5 – 6.0 (Foundation)</option>
+                    <option value="6.5">Band 6.5 (Standar LPDP S2 LN)</option>
+                    <option value="7.0">Band 7.0 (High Academic / UK / US)</option>
+                    <option value="7.5+">Band 7.5 – 8.0+ (Top Global University)</option>
+                    <option value="Pengenalan Format">Pengenalan Format (Belum ada target spesifik)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="bform-group">
+                <label class="bform-label" for="studentMarketingSource">Dari mana Anda mengetahui IELTS-Etips? <span class="req">*</span></label>
+                <select id="studentMarketingSource" class="bform-select" required>
+                  <option value="">— Pilih sumber informasi —</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="TikTok">TikTok</option>
+                  <option value="WhatsApp">WhatsApp (Status / Broadcast)</option>
+                  <option value="Teman / Referral">Teman / Alumni IELTS-Etips</option>
+                  <option value="Google Search">Google Search</option>
+                  <option value="Facebook">Facebook</option>
+                  <option value="LinkedIn">LinkedIn</option>
+                  <option value="Brosur / Event">Brosur / Acara / Edufair</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- ── STEP 4: PEMBAYARAN ── -->
+            <div class="bform-card">
+              <div class="bform-step-header">
+                <span class="bform-step-num">4</span>
+                <div>
+                  <div class="bform-step-label">LANGKAH 4</div>
+                  <div class="bform-step-title">Pembayaran — Transfer Manual</div>
+                </div>
+              </div>
+
+              <p style="font-size:0.88rem; color:var(--booking-text-muted); margin-bottom:14px;">
+                Pilih rekening tujuan transfer. Semua rekening terdaftar atas nama <strong style="color:#FFFFFF;">Maulita Mega K.</strong>
+              </p>
+
+              <div id="bankCardsContainer" class="bank-grid"></div>
+
+              <div class="bform-hint" style="margin-top:14px;">
+                <i class="fa-solid fa-circle-info"></i> Setelah menyelesaikan booking, silakan kirimkan bukti transfer secara manual melalui chat WhatsApp Admin agar pembayaran dapat segera diverifikasi.
+              </div>
+
+              <!-- Catatan -->
+              <div class="bform-group" style="margin-top:16px;">
+                <label class="bform-label" for="studentNotes">Catatan / Kebutuhan Khusus (Opsional)</label>
+                <textarea id="studentNotes" class="bform-textarea" rows="2"
+                          placeholder="Contoh: Lebih nyaman dengan jadwal kelas malam hari..."></textarea>
+              </div>
+            </div>
+
+            <!-- SUBMIT -->
+            <button type="submit" id="btnSubmitBooking" class="btn-booking-submit">
+              <i class="fa-solid fa-paper-plane"></i>
+              Kirim Pendaftaran & Dapatkan Invoice
+            </button>
+            <p style="font-size:0.78rem; color:var(--booking-text-muted); text-align:center; margin-top:12px;">
+              Dengan menekan tombol di atas, Anda menyetujui ketentuan pembayaran dan pendaftaran IELTS-Etips.
+            </p>
+
+          </form>
+        </div><!-- /KOLOM KIRI -->
+
+        <!-- ======================================================
+             KOLOM KANAN (30%) — ORDER SUMMARY + WARNINGS + QUOTE
+             ====================================================== -->
+        <aside class="booking-sidebar-column">
+
+          <!-- LIVE ORDER SUMMARY CARD -->
+          <div class="summary-card" id="orderSummaryCard">
+            <div class="summary-card-header">
+              <i class="fa-solid fa-receipt"></i>
+              <span>Ringkasan Pesanan</span>
+              <span class="summary-live-badge">Live</span>
+            </div>
+
+            <!-- Empty state -->
+            <div class="summary-empty-state" id="summaryEmptyState">
+              <i class="fa-solid fa-hand-pointer"></i>
+              <p>Pilih program terlebih dahulu untuk melihat simulasi invoice.</p>
+            </div>
+
+            <!-- Summary content (shown when program selected) -->
+            <div id="summaryContent" style="display:none;">
+              <div class="summary-student-row" id="summaryStudentRow" style="display:none;">
+                <div class="summary-avatar" id="summaryAvatarInitial">?</div>
+                <div>
+                  <div class="summary-student-name" id="summaryStudentName">—</div>
+                  <div class="summary-student-status">Calon Siswa IELTS-Etips</div>
+                </div>
+              </div>
+
+              <div class="summary-divider-line"></div>
+
+              <div class="summary-line-row">
+                <span class="summary-line-label">Program:</span>
+                <span class="summary-line-value" id="sumProgName">—</span>
+              </div>
+              <div class="summary-line-row">
+                <span class="summary-line-label">Kategori:</span>
+                <span class="summary-line-value" id="sumCategoryName">—</span>
+              </div>
+              <div class="summary-line-row">
+                <span class="summary-line-label">Format Kelas:</span>
+                <span class="summary-line-value" id="sumPackageName">—</span>
+              </div>
+              <div class="summary-line-row">
+                <span class="summary-line-label">Durasi:</span>
+                <span class="summary-line-value" id="sumDuration">—</span>
+              </div>
+              <div class="summary-line-row">
+                <span class="summary-line-label">Bank Transfer:</span>
+                <span class="summary-line-value" id="sumBankDest">—</span>
+              </div>
+
+              <div class="summary-divider-line" style="margin:14px 0;"></div>
+
+              <div class="summary-price-breakdown">
+                <div class="summary-price-row">
+                  <span>Biaya Program</span>
+                  <span id="sumPriceValue">Rp 0</span>
+                </div>
+                <div class="summary-price-row" style="color: var(--booking-success); font-size: 0.82rem;">
+                  <span>Biaya Registrasi Platform</span>
+                  <span>GRATIS</span>
+                </div>
+              </div>
+
+              <div class="summary-total-box">
+                <span class="summary-total-label">Total Pembayaran</span>
+                <span class="summary-total-amount" id="sumTotalAmount">Rp 0</span>
+              </div>
+
+              <div class="summary-booking-id-preview" id="summaryBookingPreview">
+                <i class="fa-solid fa-hashtag" style="color:var(--booking-gold); margin-right:6px;"></i>
+                ID Booking: <span id="summaryBookingIdPreview" style="font-family:monospace; color:var(--booking-gold);">—</span>
+                <span class="summary-id-note">(akan ditetapkan saat submit)</span>
+              </div>
+
+              <div class="summary-status-row">
+                <span class="summary-label-sm">Status Pesanan:</span>
+                <span class="summary-status-badge not-final" id="summaryOrderStatus">Belum Final</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- WARNING / KETENTUAN PANEL -->
+          <div class="warning-panel">
+            <div class="warning-panel-header">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              PENTING — Ketentuan Pendaftaran & Pembayaran
+            </div>
+            <div class="warning-panel-body">
+              <div class="warning-item">
+                <div class="warning-item-num">1</div>
+                <div class="warning-item-text">
+                  <strong>Batas Waktu Formulir:</strong> Data formulir yang belum dikirim akan direset otomatis setelah <strong>1 jam</strong> tidak ada aktivitas. Riwayat yang sudah tersimpan tidak akan dihapus.
+                </div>
+              </div>
+              <div class="warning-item">
+                <div class="warning-item-num">2</div>
+                <div class="warning-item-text">
+                  <strong>Kebijakan Pembayaran:</strong> Pembayaran yang sudah dilakukan <strong>tidak dapat direfund</strong> dengan alasan apapun. Namun siswa dapat mengajukan penggantian ke jadwal belajar sesuai ketentuan yang berlaku.
+                </div>
+              </div>
+              <div class="warning-item">
+                <div class="warning-item-num">3</div>
+                <div class="warning-item-text">
+                  <strong>Rekening Resmi:</strong> Transfer <strong>hanya</strong> ke rekening atas nama <strong>Maulita Mega K.</strong> dengan bank yang tercantum di halaman ini.
+                </div>
+              </div>
+              <div class="warning-item">
+                <div class="warning-item-num">4</div>
+                <div class="warning-item-text">
+                  <strong>Peringatan Penipuan:</strong> IELTS-Etips hanya menggunakan satu nama pemilik rekening: <strong>Maulita Mega K.</strong> Transfer ke rekening selain yang tertera di sini adalah tanggung jawab pengirim sepenuhnya.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BRAND QUOTE -->
+          <div class="brand-quote-card">
+            <div class="brand-quote-mark">"</div>
+            <blockquote class="brand-quote-text">
+              Investasi terbaik untuk masa depan adalah investasi leher ke atas.
+            </blockquote>
+            <p class="brand-quote-sub">
+              Pengetahuan, kemampuan, dan pengalaman adalah aset yang akan terus berkembang seiring waktu.
+            </p>
+            <div class="brand-quote-brand">
+              <div class="brand-quote-logo-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+              <span>IELTS-Etips</span>
+            </div>
+          </div>
+
+        </aside><!-- /KOLOM KANAN -->
+
+      </div><!-- /booking-main-grid -->
+
+    </div>
+  </main>
+
+  <!-- ==========================================
+       MODAL: BOOKING SUCCESS
+       ========================================== -->
+  <div class="modal-overlay" id="bookingSuccessModal" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
+    <div class="success-modal-box">
+      <div class="success-icon-ring">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+
+      <h2 id="successModalTitle" class="success-modal-title">Pendaftaran Berhasil!</h2>
+      <p class="success-modal-sub">
+        Terima kasih, <strong id="successStudentName">Siswa</strong>. Data booking Anda sudah tercatat.
+      </p>
+
+      <div class="success-booking-id-pill" id="successBookingId">ETP-——</div>
+
+      <div class="success-detail-box">
+        <div class="success-detail-row">
+          <span>Program</span>
+          <strong id="successProgName">—</strong>
+        </div>
+        <div class="success-detail-row">
+          <span>Total Tagihan</span>
+          <strong id="successTotalAmount" style="color:var(--booking-gold);">Rp 0</strong>
+        </div>
+        <div class="success-detail-row">
+          <span>Status</span>
+          <span id="successPaymentStatus" class="status-badge pending">Pending</span>
+        </div>
+      </div>
+
+      <div class="success-actions">
+        <button type="button" id="btnSuccessInvoice" class="btn-invoice-dl">
+          <i class="fa-solid fa-file-invoice-dollar"></i>
+          Unduh / Cetak Invoice PDF
+        </button>
+        <a id="btnSuccessWaAdmin" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa-green">
+          <i class="fa-brands fa-whatsapp fa-lg"></i>
+          Kirim Bukti Transfer ke WhatsApp Admin
+        </a>
+        <button type="button" id="btnSuccessCopyWa" class="btn-wa-copy-inline">
+          <i class="fa-regular fa-copy"></i>
+          Salin Pesan Konfirmasi WhatsApp
+        </button>
+        <button type="button" class="btn-close-success modal-close-btn">
+          <i class="fa-solid fa-xmark"></i> Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMER WARNING TOAST -->
+  <div id="sessionTimerWarning" class="session-timer-warning" style="display:none;" role="alert">
+    <i class="fa-solid fa-hourglass-half"></i>
+    <span>Formulir Anda akan direset dalam <strong id="timerCountdown">5:00</strong> menit jika tidak ada aktivitas.</span>
+    <button id="btnExtendSession" type="button">Perpanjang</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-notice" id="toastNotice">
+    <i class="fa-solid fa-circle-info toast-icon"></i>
+    <span id="toastMessage">Pemberitahuan</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/programs-data.js"></script>
+  <script src="js/booking-config.js"></script>
+  <script src="js/booking-system.js"></script>
+  <script>
+    // Mobile nav toggle
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggle = document.getElementById('mobileToggle');
+      const menu = document.getElementById('navMenu');
+      const navbar = document.getElementById('navbar');
+      if (toggle && menu) {
+        toggle.addEventListener('click', () => {
+          const isOpen = menu.classList.toggle('open');
+          toggle.classList.toggle('active', isOpen);
+          toggle.setAttribute('aria-expanded', isOpen);
+        });
+      }
+      // Navbar scroll effect
+      if (navbar) {
+        window.addEventListener('scroll', () => {
+          navbar.classList.toggle('scrolled', window.scrollY > 40);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

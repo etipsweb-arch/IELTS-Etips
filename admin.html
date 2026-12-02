@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Business Analytics Dashboard | IELTS-Etips</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo" aria-label="ENGLISH TIPS IELTS-Etips">
+        <div class="logo-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="logo-text-wrap">
+          <span class="logo-title">ENGLISH <span>TIPS</span></span>
+          <span class="logo-subtitle">Admin Business Analytics</span>
+        </div>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">HOME</a>
+        <a href="booking.html" class="nav-link">BOOKING</a>
+        <a href="admin.html" class="nav-link active">DASHBOARD</a>
+      </nav>
+      <div class="nav-actions" id="adminNavActions" style="display:none;">
+        <span class="admin-user-pill" id="adminUserLabel"><i class="fa-solid fa-user-shield"></i> Admin</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnRefreshDashboard">
+          <i class="fa-solid fa-rotate"></i> Refresh Data
+        </button>
+        <button type="button" class="btn btn-outline-gold btn-sm" id="btnAdminLogout">
+          <i class="fa-solid fa-right-from-bracket"></i> Keluar
+        </button>
+      </div>
+      <button class="hamburger-btn" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger-icon"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ======================================================
+       AUTH GATE (TAMPIL SAAT BELUM LOGIN / SESI TIDAK VALID)
+       ====================================================== -->
+  <main class="admin-main">
+    <section id="adminAuthGate" class="admin-auth-gate">
+      <div class="admin-auth-card">
+        <div class="admin-auth-icon">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <span class="admin-auth-badge">Restricted Admin Area</span>
+        <h1 class="admin-auth-title">Login Admin Analytics</h1>
+        <p class="admin-auth-subtitle">
+          Masuk dengan akun admin terdaftar untuk mengakses data bisnis aktual Google Sheets.
+        </p>
+
+        <div id="adminAuthAlert" class="admin-alert error" style="display:none;" role="alert"></div>
+
+        <form id="adminGateLoginForm" class="admin-auth-form" autocomplete="off">
+          <div class="admin-form-group">
+            <label for="adminUsernameInput">Username / Email Admin</label>
+            <input type="text" id="adminUsernameInput" class="admin-input" placeholder="admin@ielts-etips.com" required>
+          </div>
+          <div class="admin-form-group">
+            <label for="adminPasswordInput">Password Admin</label>
+            <input type="password" id="adminPasswordInput" class="admin-input" placeholder="••••••••" required>
+          </div>
+          <button type="submit" id="btnAdminLoginSubmit" class="btn btn-primary" style="width:100%; padding:13px;">
+            <i class="fa-solid fa-lock-open"></i> Masuk ke Dashboard
+          </button>
+        </form>
+
+        <div class="admin-auth-footer">
+          <i class="fa-solid fa-lock"></i>
+          Autentikasi divalidasi langsung oleh backend Google Apps Script. Tanpa sesi valid, data tetap terkunci.
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         DASHBOARD CONTENT (TERKUNCI SAMPAI TOKEN VALID)
+         ====================================================== -->
+    <section id="adminDashboardApp" class="container admin-dashboard-wrap" style="display:none;">
+
+      <!-- Header & Meta -->
+      <div class="admin-top-bar">
+        <div>
+          <span class="admin-section-kicker"><i class="fa-solid fa-chart-line"></i> Live Google Sheets Intelligence</span>
+          <h1 class="admin-page-title">Admin Business Analytics Dashboard</h1>
+          <p class="admin-page-sub" id="adminDataMeta">Memuat data aktual dari Google Sheets...</p>
+        </div>
+        <div class="admin-top-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnMobileRefresh">
+            <i class="fa-solid fa-rotate"></i> Sinkronkan
+          </button>
+        </div>
+      </div>
+
+      <div id="adminDataAlert" class="admin-alert warning" style="display:none;" role="alert"></div>
+
+      <!-- 1. BUSINESS PERFORMANCE OVERVIEW -->
+      <section class="admin-module" aria-labelledby="modOverviewTitle">
+        <div class="admin-module-header">
+          <h2 id="modOverviewTitle"><i class="fa-solid fa-briefcase"></i> Business Performance Overview</h2>
+          <span class="admin-module-note">Sumber: Data Aktual Google Sheets</span>
+        </div>
+        <div class="kpi-grid-5">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Pendaftar</div>
+            <div class="kpi-value" id="kpiTotalRegistrants">—</div>
+            <div class="kpi-sub">Seluruh pendaftaran tercatat</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Siswa Paid</div>
+            <div class="kpi-value text-gold" id="kpiTotalPaid">—</div>
+            <div class="kpi-sub">Status pembayaran Paid / terverifikasi</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Revenue</div>
+            <div class="kpi-value text-gold" id="kpiTotalRevenue">—</div>
+            <div class="kpi-sub">Hanya dari status Paid / terverifikasi</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Rata-rata Pendapatan / Siswa</div>
+            <div class="kpi-value" id="kpiAvgRevenue">—</div>
+            <div class="kpi-sub">Total Revenue ÷ Total Siswa Paid</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Program Terpopuler</div>
+            <div class="kpi-value kpi-value-sm" id="kpiTopProgram">—</div>
+            <div class="kpi-sub" id="kpiTopProgramSub">—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. REVENUE ANALYTICS -->
+      <section class="admin-module" aria-labelledby="modRevenueTitle">
+        <div class="admin-module-header">
+          <h2 id="modRevenueTitle"><i class="fa-solid fa-sack-dollar"></i> Revenue Analytics (Bulanan)</h2>
+          <span class="admin-module-note">Hanya menghitung pembayaran berstatus Paid / terverifikasi</span>
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="admin-card">
+            <div class="admin-card-title">Grafik Pendapatan Bulanan</div>
+            <div id="monthlyRevenueChart" class="chart-container"></div>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-title">Tren Pertumbuhan & Perbandingan Omzet Antarbulan</div>
+            <div id="revenueTrendSummary" class="trend-summary-box"></div>
+            <div class="admin-table-wrap">
+              <table class="admin-table" id="monthlyRevenueTable">
+                <thead>
+                  <tr>
+                    <th>Bulan</th>
+                    <th>Siswa Paid</th>
+                    <th>Omzet</th>
+                    <th>Perubahan (MoM)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PROGRAM ANALYTICS -->
+      <section class="admin-module" aria-labelledby="modProgramTitle">
+        <div class="admin-module-header">
+          <h2 id="modProgramTitle"><i class="fa-solid fa-layer-group"></i> Program Analytics</h2>
+          <span class="admin-module-note" id="programAnalyticsHighlight">Menghitung distribusi program...</span>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-table-wrap">
+            <table class="admin-table" id="programAnalyticsTable">
+              <thead>
+                <tr>
+                  <th>Program</th>
+                  <th>Jumlah Peminat</th>
+                  <th>Persentase Minat</th>
+                  <th>Siswa Paid</th>
+                  <th>Revenue (Paid)</th>
+                  <th>Performa</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. STUDENT ANALYTICS -->
+      <section class="admin-module" aria-labelledby="modStudentTitle">
+        <div class="admin-module-header">
+          <h2 id="modStudentTitle"><i class="fa-solid fa-user-graduate"></i> Student Analytics</h2>
+          <span class="admin-module-note">Profil siswa berdasarkan data aktual database</span>
+        </div>
+
+        <div class="admin-grid-3">
+          <div class="admin-card">
+            <div class="admin-card-title">Distribusi Usia Siswa</div>
+            <div id="ageDistributionContainer"></div>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-title">Target Band IELTS</div>
+            <div id="targetBandContainer"></div>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-title">Minat Skill IELTS</div>
+            <div id="skillInterestContainer"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. MARKETING ANALYTICS -->
+      <section class="admin-module" aria-labelledby="modMarketingTitle">
+        <div class="admin-module-header">
+          <h2 id="modMarketingTitle"><i class="fa-solid fa-bullhorn"></i> Marketing Analytics</h2>
+          <span class="admin-module-note" id="marketingBestChannelNote">Sumber pendaftaran paling efektif</span>
+        </div>
+
+        <div class="admin-card">
+          <div id="marketingTopBanner" class="marketing-top-banner"></div>
+          <div class="admin-table-wrap">
+            <table class="admin-table" id="marketingAnalyticsTable">
+              <thead>
+                <tr>
+                  <th>Sumber Pendaftaran</th>
+                  <th>Jumlah Pendaftar</th>
+                  <th>Kontribusi (%)</th>
+                  <th>Siswa Paid</th>
+                  <th>Efektivitas Konversi</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. SEASONAL ANALYTICS -->
+      <section class="admin-module" aria-labelledby="modSeasonalTitle">
+        <div class="admin-module-header">
+          <h2 id="modSeasonalTitle"><i class="fa-solid fa-calendar-days"></i> Seasonal Analytics</h2>
+          <span class="admin-module-note">Klasifikasi berbasis data aktual per bulan</span>
+        </div>
+
+        <div class="admin-card">
+          <div class="seasonal-config-bar">
+            <div class="seasonal-config-info">
+              <strong>Aturan Klasifikasi (Transparan &amp; Dapat Dikonfigurasi):</strong>
+              <span>Skor indeks bulanan = rata-rata rasio (Pendaftar Bulan ÷ Rata-rata Pendaftar/Bulan) dan (Revenue Bulan ÷ Rata-rata Revenue/Bulan).</span>
+            </div>
+            <div class="seasonal-threshold-inputs">
+              <label>
+                Batas Low (&lt; %):
+                <input type="number" id="thresholdLowInput" min="10" max="95" value="80">
+              </label>
+              <label>
+                Batas High (&gt; %):
+                <input type="number" id="thresholdHighInput" min="105" max="300" value="120">
+              </label>
+              <button type="button" id="btnApplySeasonalConfig" class="btn btn-outline-gold btn-sm">Terapkan</button>
+            </div>
+          </div>
+
+          <div id="seasonalContent"></div>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <script src="js/programs-data.js"></script>
+  <script src="js/booking-config.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

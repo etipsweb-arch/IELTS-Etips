@@ -108,6 +108,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Auto-open Login Modal when navigated with ?portal=login
+  if (new URLSearchParams(window.location.search).get('portal') === 'login' && loginModal) {
+    openModal(loginModal);
+  }
+
   // --- 5. PROGRAM DETAILS MODAL POPULATOR ---
   const populateProgramDetails = (programId, fallbackName = 'IELTS Preparation Program') => {
     const modalCategoryBadge = document.getElementById('modalCategoryBadge');
@@ -161,7 +166,24 @@ document.addEventListener('DOMContentLoaded', () => {
       // Update WhatsApp link
       if (modalWaBtn) {
         const waText = encodeURIComponent(`Halo Admin English Tips, saya tertarik konsultasi program: ${program.name}`);
-        modalWaBtn.href = `https://wa.me/6281234567890?text=${waText}`;
+        modalWaBtn.href = `https://wa.me/6281515528098?text=${waText}`;
+      }
+
+      // Wire direct booking button from detail modal
+      const btnDirectBooking = document.getElementById('btnModalDirectBooking');
+      if (btnDirectBooking) {
+        btnDirectBooking.onclick = () => {
+          closeAllModals();
+          if (window.IeltsBookingEngine && document.getElementById('bookingProgramSelect')) {
+            window.IeltsBookingEngine.selectProgram(program.id);
+            const progSelect = document.getElementById('bookingProgramSelect');
+            if (progSelect) progSelect.value = program.id;
+            const bookingSection = document.getElementById('bookingSection') || document.getElementById('booking');
+            if (bookingSection) bookingSection.scrollIntoView({ behavior: 'smooth' });
+          } else {
+            window.location.href = `booking.html?program=${encodeURIComponent(program.id)}`;
+          }
+        };
       }
     } else {
       // Fallback display
@@ -268,11 +290,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (bookingBtn) {
       e.preventDefault();
       closeAllModals();
-      const bookingSection = document.getElementById('booking');
-      if (bookingSection) {
-        bookingSection.scrollIntoView({ behavior: 'smooth' });
+      const progSelect = document.getElementById('bookingProgramSelect');
+      if (progSelect) {
+        const bookingSection = document.getElementById('bookingSection') || document.getElementById('booking');
+        if (bookingSection) bookingSection.scrollIntoView({ behavior: 'smooth' });
+        progSelect.focus();
+      } else {
+        window.location.href = 'booking.html';
       }
-      populateProgramDetails('07-pre-ielts-private', 'Konsultasi Booking Kelas');
     }
   });
 
@@ -299,13 +324,60 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('scroll', scrollSpy);
 
-  // --- 10. MOCK FORM SUBMISSIONS ---
+  // --- 10. ADMIN DASHBOARD LOGIN & CONSULTATION FORM ---
   const loginForm = document.getElementById('loginForm');
   if (loginForm) {
-    loginForm.addEventListener('submit', (e) => {
+    loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      closeAllModals();
-      showToast('ℹ️ [Mode Preview] Autentikasi disimulasikan secara lokal.');
+      const username = document.getElementById('loginEmail')?.value.trim() || '';
+      const password = document.getElementById('loginPassword')?.value || '';
+      const errBox   = document.getElementById('loginErrorAlert');
+      const submitBtn = document.getElementById('btnModalLoginSubmit');
+
+      if (errBox) errBox.style.display = 'none';
+      const apiUrl = window.IELTS_BOOKING_CONFIG?.webhook?.url;
+      if (!apiUrl) {
+        if (errBox) {
+          errBox.textContent = 'Endpoint autentikasi backend belum dikonfigurasi.';
+          errBox.style.display = 'block';
+        }
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Memverifikasi...';
+      }
+
+      try {
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'adminLogin', username, password })
+        });
+        const data = await res.json();
+        if (!data || !data.success || !data.token) {
+          throw new Error(data?.message || 'Username atau password admin tidak valid.');
+        }
+
+        const storageKey = window.IELTS_BOOKING_CONFIG?.storageKeys?.adminAuthToken || 'IELTS_ETIPS_ADMIN_SESSION_TOKEN_V1';
+        sessionStorage.setItem(storageKey, JSON.stringify({
+          token: data.token,
+          expiresAt: data.expiresAt,
+          username: data.username || username
+        }));
+        window.location.href = 'admin.html';
+      } catch (err) {
+        if (errBox) {
+          errBox.textContent = err.message || 'Gagal terhubung ke server autentikasi.';
+          errBox.style.display = 'block';
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Masuk ke Dashboard';
+        }
+      }
     });
   }
 
